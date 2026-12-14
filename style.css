@@ -34,6 +34,17 @@ body { font-family: var(--font-text); }
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-footer .brand-logo {
+    width: 48px;
+    height: 48px;
+}
 .mission-icon svg { width: 30px; height: 30px; }
 .menu-toggle svg { width: 25px; height: 25px; }
 .button .icon svg, .text-link .icon svg, .nav-contact .icon svg { width: 15px; height: 15px; }
