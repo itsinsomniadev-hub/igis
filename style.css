@@ -229,7 +229,7 @@ a {
 }
 
 h1, h2, h3, h4 {
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
 }
 .button-light {
     background: #f0efe9;
