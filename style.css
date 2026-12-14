@@ -228,6 +228,9 @@ a {
     letter-spacing: .03em;
 }
 
+h1, h2, h3, h4 {
+    letter-spacing: 0.06em;
+}
 .button-light {
     background: #f0efe9;
     color: #111714;
