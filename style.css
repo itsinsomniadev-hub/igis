@@ -1,4 +1,28 @@
 
+/* =========================================
+   IGIS — FEUILLE DE STYLE
+   Identité visuelle : Rouge / Gris / Noir
+   Titres : Bebas Neue
+   Textes : Rubik
+========================================= */
+
+/* VARIABLES */
+
+:root {
+    --igis-red: #bd242b;
+    --igis-gray: #545454;
+    --igis-black: #0c0707;
+    --igis-white: #f5f5f5;
+    --igis-light: #eeeeee;
+    --igis-dark-gray: #292929;
+    --igis-border: #d0d0d0;
+
+    --font-title: "Bebas Neue", sans-serif;
+    --font-text: "Rubik", sans-serif;
+}
+
+/* RESET ET BASE */
+
 * {
     box-sizing: border-box;
 }
@@ -9,9 +33,9 @@ html {
 
 body {
     margin: 0;
-    background: #f0efe9;
-    color: #111714;
-    font-family: "DM Sans", sans-serif;
+    background: var(--igis-white);
+    color: var(--igis-black);
+    font-family: var(--font-text);
 }
 
 a {
@@ -19,17 +43,45 @@ a {
     text-decoration: none;
 }
 
+button,
+input {
+    font-family: var(--font-text);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* TYPOGRAPHIE GÉNÉRALE */
+
+h1,
+h2,
+h3,
+h4,
+.brand b,
+.poster b,
+.news-visual b {
+    font-family: var(--font-title);
+    font-weight: 400;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+/* BANDE SUPÉRIEURE */
+
 .topline {
     height: 29px;
-    background: #080d0c;
-    color: #9da7a0;
+    background: var(--igis-black);
+    color: #bcbcbc;
     display: flex;
     justify-content: space-between;
     padding: 0 5.5%;
     align-items: center;
     font-size: 9px;
-    letter-spacing: .16em;
+    letter-spacing: 0.16em;
 }
+
+/* HEADER */
 
 .header {
     height: 88px;
@@ -37,7 +89,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #f0efe9;
+    background: var(--igis-white);
     position: relative;
     z-index: 10;
 }
@@ -61,22 +113,20 @@ a {
     display: block;
     width: 8px;
     height: 29px;
-    background: #087c4b;
+    background: var(--igis-red);
 }
 
 .brand-mark i:nth-child(2) {
     height: 22px;
-    background: #f2c735;
 }
 
 .brand-mark i:nth-child(3) {
     height: 29px;
-    background: #1475a4;
 }
 
 .brand b {
-    font: 800 22px Manrope, sans-serif;
-    letter-spacing: -.08em;
+    font-size: 22px;
+    letter-spacing: 0.09em;
     display: block;
     line-height: 1;
 }
@@ -84,7 +134,7 @@ a {
 .brand small {
     font-size: 7px;
     line-height: 1.25;
-    letter-spacing: .12em;
+    letter-spacing: 0.12em;
     display: block;
     margin-top: 4px;
     font-weight: 700;
@@ -99,15 +149,15 @@ a {
 }
 
 .nav a {
-    transition: opacity .2s;
+    transition: opacity 0.2s;
 }
 
 .nav a:hover {
-    opacity: .55;
+    opacity: 0.55;
 }
 
 .nav-contact {
-    border: 1px solid #b9bdb5;
+    border: 1px solid #b9b9b9;
     padding: 13px 16px;
 }
 
@@ -120,6 +170,7 @@ a {
     border: 0;
     background: none;
     font-size: 24px;
+    color: var(--igis-black);
 }
 
 /* HERO */
@@ -128,9 +179,9 @@ a {
     height: min(730px, 78vw);
     min-height: 570px;
     position: relative;
-    background: #0a1410;
+    background: var(--igis-black);
     overflow: hidden;
-    color: #fff;
+    color: white;
 }
 
 .hero-image {
@@ -139,14 +190,14 @@ a {
     background-image:
         linear-gradient(
             90deg,
-            rgba(5, 12, 9, .94) 0%,
-            rgba(5, 12, 9, .78) 42%,
-            rgba(5, 12, 9, .18) 100%
+            rgba(12, 7, 7, 0.94) 0%,
+            rgba(12, 7, 7, 0.78) 42%,
+            rgba(12, 7, 7, 0.18) 100%
         ),
         url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85");
     background-position: center;
     background-size: cover;
-    opacity: .92;
+    opacity: 0.92;
 }
 
 .hero-shade {
@@ -154,7 +205,7 @@ a {
     inset: 0;
     background: linear-gradient(
         0deg,
-        rgba(5, 12, 9, .5),
+        rgba(12, 7, 7, 0.5),
         transparent 35%
     );
 }
@@ -169,12 +220,12 @@ a {
 .eyebrow,
 .section-kicker {
     font-size: 10px;
-    letter-spacing: .18em;
+    letter-spacing: 0.18em;
     font-weight: 700;
 }
 
 .eyebrow {
-    color: #d3d9d3;
+    color: #d3d3d3;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -183,16 +234,13 @@ a {
 .eyebrow span {
     width: 25px;
     height: 2px;
-    background: #e4c33d;
+    background: var(--igis-red);
 }
 
-.hero h1,
-.section-heading h2,
-.intro h2,
-.cinema h2,
-.contact h2 {
-    font: 700 clamp(54px, 7.2vw, 100px)/.98 Manrope, sans-serif;
-    letter-spacing: -.075em;
+.hero h1 {
+    font-size: clamp(54px, 7.2vw, 100px);
+    line-height: 0.98;
+    letter-spacing: 0.045em;
     margin: 30px 0;
 }
 
@@ -201,13 +249,13 @@ a {
 .section-heading h2 em,
 .cinema h2 em {
     font-style: normal;
-    color: #d9bd43;
+    color: var(--igis-red);
 }
 
 .hero-copy {
     font-size: 16px;
     line-height: 1.7;
-    color: #c2cbc4;
+    color: #c2c2c2;
     max-width: 450px;
 }
 
@@ -225,24 +273,27 @@ a {
     padding: 17px 20px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: .03em;
-}
-
-h1, h2, h3, h4 {
-    letter-spacing: 0.1em;
-}
-.button-light {
-    background: #f0efe9;
-    color: #111714;
+    letter-spacing: 0.03em;
+    transition: 0.3s;
 }
 
 .button span {
     font-size: 17px;
 }
 
+.button-light {
+    background: var(--igis-white);
+    color: var(--igis-black);
+}
+
+.button-light:hover {
+    background: var(--igis-red);
+    color: white;
+}
+
 .text-link {
     font-size: 11px;
-    color: #e3e8e3;
+    color: #e3e3e3;
 }
 
 .text-link span {
@@ -255,8 +306,8 @@ h1, h2, h3, h4 {
     top: 45%;
     writing-mode: vertical-rl;
     font-size: 9px;
-    letter-spacing: .22em;
-    color: #c6d0c8;
+    letter-spacing: 0.22em;
+    color: #c6c6c6;
 }
 
 .hero-bottom {
@@ -267,29 +318,31 @@ h1, h2, h3, h4 {
     display: flex;
     justify-content: space-between;
     font-size: 9px;
-    letter-spacing: .15em;
-    color: #c6d0c8;
+    letter-spacing: 0.15em;
+    color: #c6c6c6;
 }
+
+/* STRUCTURE DES SECTIONS */
 
 .section-wrap {
     padding-left: 10%;
     padding-right: 10%;
 }
 
-/* INSTITUT */
+.section-kicker {
+    color: var(--igis-gray);
+}
+
+/* PRÉSENTATION DE L'INSTITUT */
 
 .intro {
     padding-top: 120px;
     padding-bottom: 110px;
 }
 
-.section-kicker {
-    color: #6a756e;
-}
-
 .intro-main {
     display: grid;
-    grid-template-columns: 1fr .8fr;
+    grid-template-columns: 1fr 0.8fr;
     gap: 9%;
     align-items: end;
 }
@@ -298,13 +351,14 @@ h1, h2, h3, h4 {
 .section-heading h2,
 .cinema h2 {
     font-size: clamp(48px, 6vw, 76px);
+    letter-spacing: 0.055em;
     margin: 35px 0 0;
 }
 
 .intro h2 em,
 .section-heading h2 em,
 .cinema h2 em {
-    color: #138050;
+    color: var(--igis-red);
 }
 
 .intro-text {
@@ -312,20 +366,19 @@ h1, h2, h3, h4 {
 }
 
 .lead {
-    font: 600 21px/1.45 Manrope, sans-serif;
-    letter-spacing: -.03em;
+    font: 600 21px/1.45 var(--font-text);
 }
 
 .intro-text p:not(.lead) {
     font-size: 13px;
     line-height: 1.8;
-    color: #626b64;
+    color: var(--igis-gray);
 }
 
 .under-link {
     display: inline-block;
     margin-top: 20px;
-    border-bottom: 1px solid #138050;
+    border-bottom: 1px solid var(--igis-red);
     padding-bottom: 8px;
     font-size: 11px;
     font-weight: 700;
@@ -335,8 +388,10 @@ h1, h2, h3, h4 {
     margin-left: 20px;
 }
 
+/* STATISTIQUES */
+
 .stats {
-    border-top: 1px solid #c9ccc4;
+    border-top: 1px solid var(--igis-border);
     margin-top: 85px;
     padding-top: 25px;
     display: grid;
@@ -350,20 +405,22 @@ h1, h2, h3, h4 {
 }
 
 .stats strong {
-    font: 800 32px Manrope, sans-serif;
-    letter-spacing: -.06em;
+    font-family: var(--font-title);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
 }
 
 .stats span {
     font-size: 11px;
     line-height: 1.6;
-    color: #707971;
+    color: var(--igis-gray);
 }
 
 /* MISSIONS */
 
 .missions {
-    background: #e6e7df;
+    background: #e8e8e8;
     padding-top: 105px;
     padding-bottom: 120px;
 }
@@ -378,7 +435,7 @@ h1, h2, h3, h4 {
 .section-heading p,
 .cinema-head > p {
     max-width: 330px;
-    color: #667068;
+    color: var(--igis-gray);
     font-size: 13px;
     line-height: 1.8;
     margin: 0 0 8px;
@@ -392,7 +449,7 @@ h1, h2, h3, h4 {
 }
 
 .mission-card {
-    background: #f2f2ec;
+    background: var(--igis-white);
     min-height: 285px;
     padding: 25px 22px;
     position: relative;
@@ -402,37 +459,37 @@ h1, h2, h3, h4 {
 
 .number {
     font-size: 10px;
-    color: #8b958c;
-    letter-spacing: .1em;
+    color: #8b8b8b;
+    letter-spacing: 0.1em;
 }
 
 .mission-icon {
     font-size: 30px;
-    color: #0d8650;
+    color: var(--igis-red);
     margin: 25px 0 18px;
 }
 
 .mission-card h3 {
-    font: 700 17px Manrope, sans-serif;
-    letter-spacing: -.04em;
+    font-size: 17px;
+    letter-spacing: 0.055em;
     margin: 0 0 12px;
 }
 
 .mission-card p {
     font-size: 11px;
     line-height: 1.7;
-    color: #6d766f;
+    color: var(--igis-gray);
     margin: 0;
 }
 
 .card-line {
     height: 2px;
-    background: #0b8050;
+    background: var(--igis-red);
     position: absolute;
     bottom: 0;
     left: 0;
     width: 30%;
-    transition: width .3s;
+    transition: width 0.3s;
 }
 
 .mission-card:hover .card-line {
@@ -442,8 +499,8 @@ h1, h2, h3, h4 {
 /* CINÉMATHÈQUE */
 
 .cinema {
-    background: #080e0c;
-    color: #f3f3ed;
+    background: var(--igis-black);
+    color: var(--igis-white);
     padding-top: 110px;
     padding-bottom: 95px;
 }
@@ -456,7 +513,7 @@ h1, h2, h3, h4 {
 }
 
 .cinema .section-kicker {
-    color: #a0aaa2;
+    color: #a0a0a0;
 }
 
 .cinema h2 {
@@ -464,11 +521,11 @@ h1, h2, h3, h4 {
 }
 
 .cinema h2 em {
-    color: #d9bd43;
+    color: var(--igis-red);
 }
 
 .cinema-head > p {
-    color: #a5afa7;
+    color: #a5a5a5;
 }
 
 .catalog-tools {
@@ -486,28 +543,29 @@ h1, h2, h3, h4 {
 }
 
 .filter {
-    border: 1px solid #39443d;
+    border: 1px solid #494949;
     background: transparent;
-    color: #aeb7af;
+    color: #bcbcbc;
     padding: 10px 15px;
-    font: 600 10px "DM Sans", sans-serif;
+    font: 600 10px var(--font-text);
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .filter.active,
 .filter:hover {
-    background: #e5c33d;
-    border-color: #e5c33d;
-    color: #101611;
+    background: var(--igis-red);
+    border-color: var(--igis-red);
+    color: white;
 }
 
 .searchbox {
-    border-bottom: 1px solid #5b655e;
+    border-bottom: 1px solid #5b5b5b;
     display: flex;
     gap: 10px;
     align-items: center;
     padding: 8px 0;
-    color: #d9bd43;
+    color: var(--igis-red);
 }
 
 .searchbox input {
@@ -515,13 +573,15 @@ h1, h2, h3, h4 {
     border: 0;
     outline: 0;
     color: white;
-    font: 12px "DM Sans", sans-serif;
+    font: 12px var(--font-text);
     width: 190px;
 }
 
 .searchbox input::placeholder {
-    color: #9da79f;
+    color: #9d9d9d;
 }
+
+/* GRILLE DES FILMS */
 
 .film-grid {
     display: grid;
@@ -541,7 +601,7 @@ h1, h2, h3, h4 {
     flex-direction: column;
     justify-content: space-between;
     padding: 17px;
-    background: #26332b;
+    background: #292929;
     isolation: isolate;
 }
 
@@ -554,20 +614,21 @@ h1, h2, h3, h4 {
     background: linear-gradient(
         150deg,
         transparent 20%,
-        rgba(0, 0, 0, .75)
+        rgba(0, 0, 0, 0.75)
     );
 }
 
 .poster span,
 .poster small {
     font-size: 8px;
-    letter-spacing: .17em;
-    color: #e4e8df;
+    letter-spacing: 0.17em;
+    color: #e4e4e4;
 }
 
 .poster b {
-    font: 800 clamp(26px, 3vw, 42px)/.94 Manrope, sans-serif;
-    letter-spacing: -.07em;
+    font-size: clamp(26px, 3vw, 42px);
+    line-height: 0.94;
+    letter-spacing: 0.055em;
     max-width: 90%;
 }
 
@@ -578,36 +639,36 @@ h1, h2, h3, h4 {
 .poster-one {
     background: radial-gradient(
         circle at 70% 20%,
-        #a5a06e,
-        #314d3b 42%,
-        #101b17 80%
+        #8c7777,
+        #492d2f 42%,
+        #100b0b 80%
     );
 }
 
 .poster-two {
     background: radial-gradient(
         circle at 35% 30%,
-        #dbb35b,
-        #81472e 43%,
-        #211c19 85%
+        #bd6a6a,
+        #713333 43%,
+        #211515 85%
     );
 }
 
 .poster-three {
     background: radial-gradient(
         circle at 70% 25%,
-        #899c9b,
-        #35505a 42%,
-        #111b20 85%
+        #858585,
+        #3c3c3c 42%,
+        #111111 85%
     );
 }
 
 .poster-four {
     background: radial-gradient(
         circle at 35% 25%,
-        #b5a16b,
-        #61563c 45%,
-        #1b211c 85%
+        #9c8585,
+        #554040 45%,
+        #1b1515 85%
     );
 }
 
@@ -616,24 +677,25 @@ h1, h2, h3, h4 {
     justify-content: space-between;
     gap: 10px;
     padding: 14px 0 20px;
-    border-bottom: 1px solid #29332d;
+    border-bottom: 1px solid #353535;
 }
 
 .film-meta h3 {
-    font: 700 13px Manrope, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.045em;
     margin: 0 0 6px;
 }
 
 .film-meta p {
     font-size: 10px;
-    color: #929d94;
+    color: #929292;
     margin: 0;
 }
 
 .film-type {
     font-size: 8px;
-    letter-spacing: .12em;
-    color: #d8bd45;
+    letter-spacing: 0.12em;
+    color: var(--igis-red);
     padding-top: 3px;
     white-space: nowrap;
 }
@@ -641,44 +703,44 @@ h1, h2, h3, h4 {
 .catalog-note {
     font-size: 10px;
     line-height: 1.7;
-    color: #849087;
+    color: #848484;
     margin-top: 30px;
 }
 
 .empty-state {
     text-align: center;
-    color: #aab4ac;
+    color: #aaa;
     padding: 50px;
 }
 
-/* CITATION */
+/* BANDE CITATION */
 
 .quote-band {
-    background: #d8bd43;
+    background: var(--igis-red);
     padding: 75px 10%;
     text-align: center;
-    color: #111714;
+    color: white;
 }
 
 .quote-mark {
-    font: 100px Georgia, serif;
-    line-height: .6;
+    font: 100px Georgia;
+    line-height: 0.6;
 }
 
 .quote-band p {
-    font: 700 clamp(24px, 3vw, 38px)/1.25 Manrope, sans-serif;
-    letter-spacing: -.05em;
+    font: 400 clamp(24px, 3vw, 38px)/1.25 var(--font-title);
+    letter-spacing: 0.06em;
     margin: 20px 0;
 }
 
 .quote-band p em {
     font-style: normal;
-    color: #087c4b;
+    color: var(--igis-black);
 }
 
 .quote-band span {
     font-size: 9px;
-    letter-spacing: .2em;
+    letter-spacing: 0.2em;
 }
 
 /* ACTUALITÉS */
@@ -689,18 +751,18 @@ h1, h2, h3, h4 {
 }
 
 .news .section-heading h2 em {
-    color: #087c4b;
+    color: var(--igis-red);
 }
 
 .news-grid {
     display: grid;
-    grid-template-columns: 1.2fr .8fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 22px;
     margin-top: 55px;
 }
 
 .news-card {
-    background: #e5e6de;
+    background: #e5e5e5;
 }
 
 .news-visual {
@@ -717,29 +779,30 @@ h1, h2, h3, h4 {
 
 .news-visual span {
     font-size: 8px;
-    letter-spacing: .15em;
+    letter-spacing: 0.15em;
 }
 
 .news-visual b {
-    font: 800 45px/.95 Manrope, sans-serif;
-    letter-spacing: -.07em;
+    font-size: 45px;
+    line-height: 0.95;
+    letter-spacing: 0.055em;
 }
 
 .visual-a {
     background: radial-gradient(
         circle at 70% 30%,
-        #789d75,
-        #263e30 55%,
-        #101b15
+        #8e5555,
+        #452424 55%,
+        #100a0a
     );
 }
 
 .visual-b {
     background: radial-gradient(
         circle at 30% 25%,
-        #b69b57,
-        #66502d 45%,
-        #171b15
+        #a77b7b,
+        #593636 45%,
+        #171111
     );
 }
 
@@ -749,21 +812,22 @@ h1, h2, h3, h4 {
 
 .news-info > span {
     font-size: 8px;
-    letter-spacing: .16em;
-    color: #0a8050;
+    letter-spacing: 0.16em;
+    color: var(--igis-red);
     font-weight: 700;
 }
 
 .news-info h3 {
-    font: 700 18px/1.3 Manrope, sans-serif;
-    letter-spacing: -.04em;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: 0.045em;
     margin: 12px 0;
 }
 
 .news-info p {
     font-size: 11px;
     line-height: 1.7;
-    color: #667068;
+    color: var(--igis-gray);
 }
 
 .news-info a {
@@ -771,43 +835,44 @@ h1, h2, h3, h4 {
     margin-top: 10px;
     font-size: 10px;
     font-weight: 700;
-    border-bottom: 1px solid #0a8050;
+    border-bottom: 1px solid var(--igis-red);
     padding-bottom: 5px;
 }
 
 /* CONTACT */
 
 .contact {
-    background: #0a100d;
-    color: #f4f4ed;
+    background: var(--igis-black);
+    color: var(--igis-white);
     padding: 100px 0;
 }
 
 .contact-inner {
     display: grid;
-    grid-template-columns: 1fr .7fr;
+    grid-template-columns: 1fr 0.7fr;
     gap: 15%;
     align-items: end;
 }
 
 .contact .section-kicker {
-    color: #a4aea5;
+    color: #a4a4a4;
 }
 
 .contact h2 {
     font-size: clamp(55px, 7vw, 85px);
+    letter-spacing: 0.055em;
     margin: 30px 0;
 }
 
 .contact-inner > div:first-child > p {
     max-width: 400px;
-    color: #aab4ac;
+    color: #aaa;
     font-size: 13px;
     line-height: 1.8;
 }
 
 .contact-details {
-    border-top: 1px solid #39443c;
+    border-top: 1px solid #393939;
     padding-top: 22px;
     display: flex;
     flex-direction: column;
@@ -817,32 +882,36 @@ h1, h2, h3, h4 {
 
 .contact-details > span {
     font-size: 8px;
-    letter-spacing: .15em;
-    color: #aab4ac;
+    letter-spacing: 0.15em;
+    color: #aaa;
 }
 
 .contact-details > a:not(.button) {
-    font: 600 21px Manrope, sans-serif;
-    color: #e2c33e;
+    font: 600 21px var(--font-text);
+    color: var(--igis-red);
 }
 
 .contact-details p {
     font-size: 11px;
     line-height: 1.8;
-    color: #aab4ac;
+    color: #aaa;
 }
 
 .button-green {
-    background: #087c4b;
+    background: var(--igis-red);
     color: white;
     margin-top: 8px;
+}
+
+.button-green:hover {
+    background: #961b21;
 }
 
 /* FOOTER */
 
 .footer {
-    background: #050907;
-    color: #a5afa7;
+    background: #050505;
+    color: #a5a5a5;
     padding: 30px 5.5%;
     display: flex;
     align-items: center;
@@ -854,22 +923,21 @@ h1, h2, h3, h4 {
 }
 
 .brand-footer small {
-    color: #a5afa7;
+    color: #a5a5a5;
 }
 
 .footer p,
 .footer > a:last-child {
     font-size: 9px;
-    color: #929c94;
+    color: #929292;
 }
 
-.menu-toggle {
-    color: #111;
-}
-
-/* TABLETTES */
+/* =========================================
+   RESPONSIVE — TABLETTES
+========================================= */
 
 @media (max-width: 900px) {
+
     .nav {
         gap: 17px;
     }
@@ -905,9 +973,12 @@ h1, h2, h3, h4 {
     }
 }
 
-/* MOBILES */
+/* =========================================
+   RESPONSIVE — MOBILES
+========================================= */
 
 @media (max-width: 650px) {
+
     .topline {
         padding: 0 5%;
         font-size: 7px;
@@ -932,12 +1003,12 @@ h1, h2, h3, h4 {
         top: 75px;
         left: 0;
         right: 0;
-        background: #f0efe9;
+        background: var(--igis-white);
         padding: 22px 5%;
         flex-direction: column;
         align-items: stretch;
         gap: 20px;
-        border-top: 1px solid #d5d8d0;
+        border-top: 1px solid var(--igis-border);
     }
 
     .nav.open {
@@ -961,6 +1032,7 @@ h1, h2, h3, h4 {
 
     .hero h1 {
         font-size: 62px;
+        letter-spacing: 0.035em;
     }
 
     .hero-copy {
@@ -1000,6 +1072,7 @@ h1, h2, h3, h4 {
     .section-heading h2,
     .cinema h2 {
         font-size: 54px;
+        letter-spacing: 0.045em;
         margin: 25px 0;
     }
 
@@ -1099,6 +1172,7 @@ h1, h2, h3, h4 {
 
     .contact h2 {
         font-size: 62px;
+        letter-spacing: 0.045em;
     }
 
     .contact-details {
@@ -1122,9 +1196,12 @@ h1, h2, h3, h4 {
     }
 }
 
-/* PETITS MOBILES */
+/* =========================================
+   RESPONSIVE — PETITS MOBILES
+========================================= */
 
 @media (max-width: 390px) {
+
     .mission-grid,
     .film-grid {
         grid-template-columns: 1fr;
@@ -1145,117 +1222,4 @@ h1, h2, h3, h4 {
     .stats div:last-child {
         grid-column: 1 / -1;
     }
-}
-
-/* =================================
-   IDENTITÉ VISUELLE IGIS
-================================= */
-
-:root {
-    --igis-red: #bd242b;
-    --igis-gray: #545454;
-    --igis-black: #0c0707;
-    --igis-white: #f5f5f5;
-}
-
-/* TYPOGRAPHIES */
-
-body {
-    font-family: "Rubik", sans-serif;
-}
-
-h1,
-h2,
-h3,
-h4,
-.brand b,
-.poster b,
-.news-visual b {
-    font-family: "Bebas Neue", sans-serif !important;
-    font-weight: 400;
-    letter-spacing: .02em;
-}
-
-/* COULEURS PRINCIPALES */
-
-body,
-.header {
-    background-color: var(--igis-white);
-}
-
-.topline,
-.cinema,
-.contact {
-    background-color: var(--igis-black);
-}
-
-/* ACCENTS ROUGES */
-
-.brand-mark i,
-.eyebrow span,
-.mission-icon,
-.card-line,
-.mission-card:hover .card-line,
-.under-link,
-.button-green {
-    background-color: var(--igis-red);
-}
-
-.intro h2 em,
-.section-heading h2 em,
-.news .section-heading h2 em,
-.contact-details > a:not(.button) {
-    color: var(--igis-red);
-}
-
-/* BOUTONS */
-
-.button-green {
-    color: white;
-}
-
-.filter.active,
-.filter:hover {
-    background-color: var(--igis-red);
-    border-color: var(--igis-red);
-    color: white;
-}
-
-/* ÉLÉMENTS SECONDAIRES */
-
-.section-kicker,
-.stats span,
-.intro-text p:not(.lead),
-.mission-card p,
-.news-info p {
-    color: var(--igis-gray);
-}
-
-/* CINÉMATHÈQUE */
-
-.cinema h2 em {
-    color: var(--igis-red);
-}
-
-.film-type {
-    color: var(--igis-red);
-}
-
-/* CITATION */
-
-.quote-band {
-    background-color: var(--igis-red);
-    color: white;
-}
-
-.quote-band p em {
-    color: var(--igis-black);
-}
-
-/* LOGO */
-
-.brand-mark i:nth-child(1),
-.brand-mark i:nth-child(2),
-.brand-mark i:nth-child(3) {
-    background-color: var(--igis-red);
 }
