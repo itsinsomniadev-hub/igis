@@ -1,5 +1,44 @@
-const menuButton=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰'}));
-document.getElementById('year').textContent=new Date().getFullYear();
-let activeFilter='tous';const cards=[...document.querySelectorAll('.film-card')];const search=document.getElementById('search');const empty=document.getElementById('empty');
-function filterCards(){const q=search.value.trim().toLocaleLowerCase('fr');let visible=0;cards.forEach(card=>{const type=card.dataset.type;const title=card.dataset.title.toLocaleLowerCase('fr');const show=(activeFilter==='tous'||type===activeFilter)&&title.includes(q);card.hidden=!show;if(show)visible++});empty.hidden=visible!==0}
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');btn.classList.add('active');activeFilter=btn.dataset.filter;filterCards()}));search.addEventListener('input',filterCards);
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.nav');
+
+if (menuButton && navigation) {
+    menuButton.addEventListener('click', () => {
+        const isOpen = navigation.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+}
+
+const filterButtons = document.querySelectorAll('.filter');
+const filmCards = document.querySelectorAll('.film-card');
+const searchInput = document.querySelector('#search');
+const emptyState = document.querySelector('#empty');
+
+function updateCatalog() {
+    const activeFilter = document.querySelector('.filter.active')?.dataset.filter || 'tous';
+    const query = (searchInput?.value || '').trim().toLocaleLowerCase('fr');
+    let visibleCount = 0;
+
+    filmCards.forEach((card) => {
+        const matchesType = activeFilter === 'tous' || card.dataset.type === activeFilter;
+        const matchesQuery = (card.dataset.title || '').toLocaleLowerCase('fr').includes(query);
+        const visible = matchesType && matchesQuery;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+    });
+
+    if (emptyState) emptyState.hidden = visibleCount !== 0;
+}
+
+filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
+        updateCatalog();
+    });
+});
+
+searchInput?.addEventListener('input', updateCatalog);
+
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
